@@ -19,7 +19,7 @@ pipeline {
         }
          stage('deploy') {
             steps {
-                sh 'docker run -itd --name con1 -p 8083:80 nageshyadavc/basichtml2 '
+                sh 'docker run -itd --name con2 -p 8083:80 nageshyadavc/basichtml2 '
             }
         }
     }
