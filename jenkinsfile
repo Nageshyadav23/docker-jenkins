@@ -14,8 +14,10 @@ pipeline {
         }
          stage('img-push') {
             steps {
+            script{
                 withDockerRegistry(credentialsId: 'docker') {
                      sh ' docker push nageshyadavc/basichtml'
+                     }
 }
                
             }
