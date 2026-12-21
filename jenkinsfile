@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('fetch') {
+            steps {
+                git branch: 'main', changelog: false, poll: false, url: 'https://github.com/Nageshyadav23/docker-jenkins.git'
+            }
+        }
+         stage('img-build') {
+            steps {
+               sh 'docker build -t nageshyadavc/basichtml . ' 
+            }
+        }
+         stage('img-push') {
+            steps {
+                withDockerRegistry(credentialsId: 'docker') {
+                     sh ' docker push nageshyadavc/basichtml'
+}
+               
+            }
+        }
+         stage('deploy') {
+            steps {
+                sh 'docker run -itd --name con1 -p 8081:80 nageshyadavc/basichtml '
+            }
+        }
+    }
+}
